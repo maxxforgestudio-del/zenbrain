@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #1d0a2e;
+  --color-paper: #fff0f7;
+  --color-mist: #e7b9d6;
+  --color-rose: #ff4fa3;
+  --font-sans: var(--font-sans-q), system-ui, sans-serif;
+  --font-serif: var(--font-sans-q), system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
+}
+
+html, body { background: #2a0f35; color: #fff0f7; overscroll-behavior: none; }
+
+.hud-glass {
+  background: rgba(255, 182, 219, 0.14);
+  border: 1px solid rgba(255, 214, 236, 0.28);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 6px 24px rgba(60, 0, 50, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Glossy pink glass panel with a faint heart pattern. */
+.shoji {
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255, 214, 236, 0.07) 3px, transparent 4px) 0 0 / 34px 34px,
+    linear-gradient(160deg, rgba(255, 120, 190, 0.22), rgba(60, 14, 70, 0.78) 45%),
+    rgba(42, 12, 52, 0.7);
+  border-left: 1px solid rgba(255, 160, 210, 0.45);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: -30px 0 80px rgba(40, 0, 40, 0.45), inset 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.scene-loading { display: grid; place-items: center; height: 100%; color: #ffc2e2; font-family: var(--font-script), cursive; font-size: 1.4rem;
+  background: radial-gradient(ellipse at 50% 70%, #c2407f 0%, #4a1d52 45%, #1d0a2e 100%); }
+
+.island-label {
+  font-family: var(--font-script), cursive; font-size: 22px; color: #fff0f7; white-space: nowrap;
+  text-shadow: 0 0 10px #ff4fa3, 0 0 22px rgba(255, 79, 163, 0.6), 0 2px 4px rgba(40, 0, 40, 0.6);
+}
+.lantern-label {
+  font-size: 12px; font-weight: 600; white-space: nowrap; color: #fff; padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #ff4fa3, #c86bff); box-shadow: 0 4px 16px rgba(255, 79, 163, 0.5);
+}
+
+.prose-zen { font-size: 14.5px; line-height: 1.75; color: rgba(255, 240, 247, 0.92); }
+.prose-zen h1 { display: none; }
+.prose-zen h2, .prose-zen h3 { font-weight: 700; color: #ffd1ea; margin: 1.4em 0 0.5em; font-size: 1.1em; }
+.prose-zen p, .prose-zen ul, .prose-zen ol, .prose-zen table, .prose-zen blockquote { margin: 0.8em 0; }
+.prose-zen ul { list-style: none; padding-left: 1.2em; }
+.prose-zen ul > li::before { content: "♡"; color: #ff7fbf; margin-left: -1.2em; width: 1.2em; display: inline-block; }
+.prose-zen ol { list-style: decimal; padding-left: 1.4em; }
+.prose-zen li::marker { color: #ff7fbf; }
+.prose-zen strong { color: #fff; }
+.prose-zen code { font-size: 0.88em; padding: 0.1em 0.4em; border-radius: 6px; background: rgba(255, 182, 219, 0.15); }
+.prose-zen blockquote { border-left: 3px solid #ff4fa3; padding-left: 1em; color: #ffc2e2; font-style: italic; }
+.prose-zen table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.prose-zen th, .prose-zen td { border-bottom: 1px solid rgba(255, 214, 236, 0.15); padding: 6px 8px; text-align: left; }
+.prose-zen th { color: #ff9acb; font-weight: 600; }
+.prose-zen a { color: #ff9acb; text-decoration: underline; text-decoration-color: rgba(255, 79, 163, 0.5); text-underline-offset: 3px; }
+.prose-zen a.wikilink { text-decoration: none; border-bottom: 1.5px solid rgba(255, 79, 163, 0.7); }
+.prose-zen a.wikilink:hover { color: #fff; text-shadow: 0 0 10px rgba(255, 79, 163, 0.8); }

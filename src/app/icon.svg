@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1d0a2e"/><stop offset="0.55" stop-color="#4a1d52"/><stop offset="1" stop-color="#b8397a"/>
+    </linearGradient>
+    <linearGradient id="enso" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4fa3"/><stop offset="0.6" stop-color="#ffb3da"/><stop offset="1" stop-color="#fff0f7"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffe3f1"/><stop offset="0.5" stop-color="#ff7ab8"/><stop offset="1" stop-color="#d94a9b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#ff4fa3" stop-opacity="0.55"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#bg)"/>
+  <circle cx="512" cy="520" r="250" fill="url(#halo)"/>
+  <!-- enso: open brush circle -->
+  <circle cx="512" cy="512" r="292" fill="none" stroke="url(#enso)" stroke-width="40" stroke-linecap="round"
+          stroke-dasharray="1580 255" transform="rotate(-38 512 512)"/>
+  <circle cx="512" cy="512" r="292" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="600 1235" transform="rotate(150 512 512)"/>
+  <!-- heart made of two hemispheres -->
+  <path d="M512 690 C 410 624 336 560 336 470 C 336 408 384 362 442 362 C 476 362 500 380 512 408 C 524 380 548 362 582 362 C 640 362 688 408 688 470 C 688 560 614 624 512 690 Z" fill="url(#heart)"/>
+    <!-- constellation Z: connected memories -->
+  <g stroke="#fff" stroke-opacity="0.9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="436,452 588,452 446,584 578,584"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="436" cy="452" r="22" filter="url(#soft)" opacity="0.85"/><circle cx="588" cy="452" r="22" filter="url(#soft)" opacity="0.85"/>
+    <circle cx="446" cy="584" r="22" filter="url(#soft)" opacity="0.85"/><circle cx="578" cy="584" r="22" filter="url(#soft)" opacity="0.85"/>
+    <circle cx="436" cy="452" r="15"/><circle cx="588" cy="452" r="15"/><circle cx="446" cy="584" r="15"/><circle cx="578" cy="584" r="15"/>
+  </g>
+  <!-- sparkle -->
+  <path d="M664 214 l9 25 25 9 -25 9 -9 25 -9 -25 -25 -9 25 -9 z" fill="#fff0f7"/>
+  <circle cx="712" cy="292" r="7" fill="#ffd1ea"/>
+</svg>

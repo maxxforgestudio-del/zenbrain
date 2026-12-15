@@ -1,0 +1,16 @@
+# Example Caddy site for ZenBrain. Replace brain.example.com with your domain.
+# AI endpoints check tokens inside the app; everything else needs the site login.
+# Make the password hash with: caddy hash-password
+brain.example.com {
+	encode zstd gzip
+	@ai path /api/mcp /api/mcp/* /api/journal /api/journal/* /api/start /api/capture /api/oauth/* /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server /.well-known/oauth-authorization-server/*
+	handle @ai {
+		reverse_proxy 127.0.0.1:3200
+	}
+	handle {
+		basicauth {
+			you $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD_OUTPUT
+		}
+		reverse_proxy 127.0.0.1:3200
+	}
+}

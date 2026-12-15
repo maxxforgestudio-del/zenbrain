@@ -1,0 +1,21 @@
+# systemd unit for ZenBrain. Copy to /etc/systemd/system/zenbrain.service.
+[Unit]
+Description=ZenBrain second brain
+After=network.target
+
+[Service]
+User=zenbrain
+Group=zenbrain
+WorkingDirectory=/opt/zenbrain
+EnvironmentFile=/etc/zenbrain.env
+ExecStart=/usr/bin/node /opt/zenbrain/node_modules/next/dist/bin/next start -p 3200 -H 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/zenbrain /opt/zenbrain/.next
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
