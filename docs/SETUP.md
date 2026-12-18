@@ -239,6 +239,12 @@ To cut an app off, press **Disconnect** next to it on that page.
 
 4. Open a different app and ask it to read the same project. It picks up where the first one stopped.
 
+**Leave a message for another AI.** Your AIs check their messages when they start. You can ask one to pass something on:
+
+> In ZenBrain, send a message to Gemini: review the landing page copy before Friday.
+
+Or press **Messages** at the top of ZenBrain and use **+ Write to an AI**. A message can go to one AI by name, or to `all`. The badge on **Messages** shows messages waiting for you.
+
 ## Step 12: Install the Mac app (optional)
 
 On your Mac, open Terminal. This needs Apple's free command line tools, and macOS 13 or newer.
@@ -299,6 +305,8 @@ systemctl restart zenbrain
 ```
 
 Your notes, key and settings aren't touched.
+
+**Updating from a version without Messages?** Add `/api/messages` to the `@ai` line in `/etc/caddy/Caddyfile`, the same way it appears in `deploy/Caddyfile.example`, then run `systemctl reload caddy`. Without it, AIs that use plain web requests can't reach their messages. Connector apps work either way.
 
 ## Fixing problems
 

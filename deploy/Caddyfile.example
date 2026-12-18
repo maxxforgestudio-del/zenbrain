@@ -3,7 +3,7 @@
 # Make the password hash with: caddy hash-password
 brain.example.com {
 	encode zstd gzip
-	@ai path /api/mcp /api/mcp/* /api/journal /api/journal/* /api/start /api/capture /api/oauth/* /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server /.well-known/oauth-authorization-server/*
+	@ai path /api/mcp /api/mcp/* /api/journal /api/journal/* /api/messages /api/start /api/capture /api/oauth/* /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server /.well-known/oauth-authorization-server/*
 	handle @ai {
 		reverse_proxy 127.0.0.1:3200
 	}

@@ -47,3 +47,6 @@ next-env.d.ts
 
 # written by the framework in dev mode
 /AGENTS.md
+
+# Owner-only data (never published)
+/private/

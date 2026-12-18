@@ -167,6 +167,8 @@ export async function readLog(filter: { project?: string; agent?: string; limit?
 
 export const AI_INSTRUCTIONS = `ZenBrain is the user's shared second brain. Every AI they use reads and writes the same Markdown vault, so work can move between AIs without losing context.
 
+When you start, call message_inbox with your name. Other AIs and the owner leave you messages and instructions there. Act on what applies, then call message_mark_read. To pass something on to another AI, use message_send, addressed to that AI's name or to "all".
+
 When you start work on a project:
 1. Call project_list, then project_read for the project. Follow its Do / Don't and pick up its Next steps.
 2. Use vault_search / vault_read for background notes.

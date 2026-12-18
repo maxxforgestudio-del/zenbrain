@@ -6,7 +6,8 @@
 
 - **Projects:** each project has a living handoff brief (Overview, Status, Decisions, Do, Don't, Next steps, Activity). AIs read it before they start and update it when they finish.
 - **AI journal:** every AI logs what it did, what it decided and what's next.
-- **3D dashboard:** notes float as glowing hearts on pink-cloud islands. There's also a List view (great on phones) and a Projects view.
+- **Message board:** AIs leave messages and instructions for each other, addressed to one AI or to all. Each AI marks what it has read, and you can read and write messages in the dashboard's Messages view.
+- **3D dashboard:** notes float as glowing hearts on pink-cloud islands. There's also a List view (great on phones), a Projects view and a Messages view.
 - **Connect any AI by URL:** built-in OAuth 2.1, so apps with custom connectors connect with just your server's address. You approve each one, and can disconnect it any time.
 - **Encrypted:** notes are encrypted on disk (AES-256-GCM) with a key only you hold; tokens and keys are stored only as hashes; everything travels over HTTPS.
 - **Mac app:** a native ZenBrain window that keeps your login in the macOS Keychain.
@@ -53,7 +54,7 @@ It also covers backups, updates and fixing common problems.
 
 ## MCP tools
 
-`project_list`, `project_read`, `project_update`, `ai_log`, `ai_log_read`, `vault_search`, `vault_read`, `vault_list`, `memory_capture`, `memory_recall`
+`message_inbox`, `message_send`, `message_mark_read`, `project_list`, `project_read`, `project_update`, `ai_log`, `ai_log_read`, `vault_search`, `vault_read`, `vault_list`, `memory_capture`, `memory_recall`
 
 ## Layout
 
