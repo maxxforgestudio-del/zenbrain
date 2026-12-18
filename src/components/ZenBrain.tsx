@@ -8,6 +8,7 @@ import Capture from "./Capture";
 import ListView from "./ListView";
 import ProjectsView from "./ProjectsView";
 import MessagesView from "./MessagesView";
+import SecretsView from "./SecretsView";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false, loading: () => <div className="scene-loading">Fluffing the clouds…</div> });
 
@@ -20,7 +21,7 @@ export default function ZenBrain() {
   const [selected, setSelected] = useState<string | null>(null);
   const [focusIsland, setFocusIsland] = useState<DomainId | null>(null);
   const [visible, setVisible] = useState<Set<DomainId>>(() => new Set(DOMAINS.map((d) => d.id)));
-  const [view, setView] = useState<"3d" | "list" | "projects" | "messages">("3d");
+  const [view, setView] = useState<"3d" | "list" | "projects" | "messages" | "secrets">("3d");
   const [unread, setUnread] = useState(0);
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
@@ -110,6 +111,7 @@ export default function ZenBrain() {
         {graph && view === "list" && <ListView graph={graph} visible={visible} selected={selected} onSelect={selectNote} />}
         {view === "projects" && <ProjectsView onOpen={selectNote} />}
         {view === "messages" && <MessagesView onUnread={setUnread} />}
+        {view === "secrets" && <SecretsView />}
         {!graph && !error && <div className="scene-loading">Gathering memories…</div>}
         {error && <div className="scene-loading text-red-300">{error}</div>}
       </div>
@@ -138,16 +140,16 @@ export default function ZenBrain() {
             )}
           </div>
           <div className="hud-glass flex rounded-full p-0.5 text-xs">
-            {(["3d", "list", "projects", "messages"] as const).map((v) => (
+            {(["3d", "list", "projects", "messages", "secrets"] as const).map((v) => (
               <button key={v} onClick={() => setView(v)} className={`relative rounded-full px-3 py-1.5 ${view === v ? "bg-rose/20 text-rose" : "text-mist"}`}>
-                {v === "3d" ? "3D" : v === "list" ? "List" : v === "projects" ? "Projects" : "Messages"}
+                {v === "3d" ? "3D" : v === "list" ? "List" : v === "projects" ? "Projects" : v === "messages" ? "Messages" : "Secrets"}
                 {v === "messages" && unread > 0 && <span className="ml-1 rounded-full bg-rose px-1.5 text-[10px] font-bold text-ink" aria-label={`${unread} unread`}>{unread}</span>}
               </button>
             ))}
           </div>
           <StatusPill health={health} />
         </div>
-        <nav className={`pointer-events-auto flex gap-1.5 overflow-x-auto pb-1 ${view === "projects" || view === "messages" ? "hidden" : ""}`}>
+        <nav className={`pointer-events-auto flex gap-1.5 overflow-x-auto pb-1 ${view === "projects" || view === "messages" || view === "secrets" ? "hidden" : ""}`}>
           {DOMAINS.map((d) => (
             <button key={d.id} onClick={() => toggleDomain(d.id)} onDoubleClick={() => { setSelected(null); setFocusIsland(d.id); }}
               className={`hud-glass shrink-0 rounded-full px-3 py-1 text-xs transition ${visible.has(d.id) ? "text-paper" : "text-mist/50"}`}>

@@ -25,7 +25,7 @@ Each app gets its own token, which the owner can disconnect at ${base}/connectio
 Ask the owner for a ZenBrain key (made on ${base}/connections, one per AI), then send
 \`Authorization: Bearer <key>\` to ${base}/api/mcp (MCP, Streamable HTTP).
 
-Tools: message_inbox, message_send, message_mark_read, project_list, project_read, project_update, ai_log, ai_log_read, vault_search, vault_read, vault_list, memory_capture, memory_recall
+Tools: message_inbox, message_send, message_mark_read, secret_list, secret_get, secret_save, project_list, project_read, project_update, ai_log, ai_log_read, vault_search, vault_read, vault_list, memory_capture, memory_recall
 
 ### Plain HTTP (an AI that can only call simple APIs), same key
 - GET  ${base}/api/journal — projects and recent log

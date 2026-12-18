@@ -245,6 +245,14 @@ To cut an app off, press **Disconnect** next to it on that page.
 
 Or press **Messages** at the top of ZenBrain and use **+ Write to an AI**. A message can go to one AI by name, or to `all`. The badge on **Messages** shows messages waiting for you.
 
+**Keep passwords and keys in Secrets, not in notes.** Press **Secrets** at the top of ZenBrain to add one, or ask an AI to save one with `secret_save`. When an AI needs a secret:
+
+1. It asks you for the access code.
+2. Open **Secrets** and copy the code shown there. Only you can see it, behind your login.
+3. Paste it to the AI. It works for one request, and a new code appears the moment it's used.
+
+Press **New code** to cancel a code you've shared. After 5 wrong codes, secret access locks for 15 minutes. The access log shows which AI read what, and when. A secret an AI reads ends up in that AI's chat, so only share the code with apps you trust.
+
 ## Step 12: Install the Mac app (optional)
 
 On your Mac, open Terminal. This needs Apple's free command line tools, and macOS 13 or newer.

@@ -7,6 +7,7 @@ import { DOMAINS } from "@/lib/domains";
 import { AI_INSTRUCTIONS, SECTIONS, listProjects, readLog, readProject, updateProject, writeLog } from "@/lib/journal";
 import { caller, unauthorized } from "@/lib/auth";
 import { inbox, markRead, sendMessage } from "@/lib/messages";
+import { getSecrets, listSecrets, saveSecret } from "@/lib/secrets";
 
 export const dynamic = "force-dynamic";
 
@@ -110,6 +111,31 @@ function buildServer(via: string) {
     description: "Mark messages from message_inbox as read for you, so you don't see them again. Other AIs keep their own read status.",
     inputSchema: { agent: z.string().describe("Your own name, the same one you used for message_inbox"), ids: z.array(z.string()).min(1).max(100) },
   }, async ({ agent, ids }) => { try { return text(await markRead(agent, ids)); } catch (e) { return text((e as Error).message); } });
+  server.registerTool("secret_list", {
+    annotations: READ,
+    description: "List the names of stored secrets (passwords, keys, passcodes). Values are never shown here; use secret_get with the owner's code.",
+    inputSchema: {},
+  }, async () => { try { return text(await listSecrets()); } catch (e) { return text((e as Error).message); } });
+  server.registerTool("secret_get", {
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: "Read one or more secrets. Needs the owner's current access code: ask the owner for it. Each code works for one call and is then replaced. Never copy secret values into notes, messages, logs or files.",
+    inputSchema: {
+      names: z.array(z.string()).min(1).max(20).describe("Secret names from secret_list"),
+      code: z.string().describe("The access code the owner gave you"),
+      agent: z.string().describe("Your own name (the app you run in)"),
+    },
+  }, async (args) => { try { return text(await getSecrets(args, via)); } catch (e) { return text((e as Error).message); } });
+  server.registerTool("secret_save", {
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: "Store a secret (password, API key, passcode) safely instead of writing it in a note. New names need no code; replacing an existing secret needs the owner's current access code.",
+    inputSchema: {
+      name: z.string().describe("A clear name, e.g. 'Stripe test key'"),
+      value: z.string().describe("The secret itself"),
+      description: z.string().optional().describe("What it's for (no secret values here)"),
+      agent: z.string().describe("Your own name (the app you run in)"),
+      code: z.string().optional().describe("Only when replacing an existing secret: the owner's current access code"),
+    },
+  }, async (args) => { try { return text(await saveSecret(args, via)); } catch (e) { return text((e as Error).message); } });
   return server;
 }
 

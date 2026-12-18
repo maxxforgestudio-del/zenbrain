@@ -177,4 +177,4 @@ While you work, record lasting decisions with project_update (section "Decisions
 
 Before you finish, ALWAYS call ai_log with your agent name (the name of the app you run in), the project, a one-paragraph summary of what you did, and any decisions, do / don't lessons and next steps. This is how the next AI knows what happened.
 
-Never store passwords, API keys or tokens in the vault.`;
+Never store passwords, API keys or tokens in the vault, in messages or in logs. Save them with secret_save instead. To read one, ask the owner for the current access code and call secret_get; each code works once.`;
